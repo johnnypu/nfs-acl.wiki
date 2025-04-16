@@ -12,9 +12,7 @@ $ls -ld /var/nfsshare/pod-a
 預期:  
 應存在，否則當 client 嘗試掛載一個不存在的 export 路徑時，也會出現 access denied by server。
 
-
-
-確認權限是否允許 nobody 存取？  
+4. 確認權限是否允許 nobody 存取？  
 $ls -ldn /var/nfsshare/pod-a  
 $getfacl /var/nfsshare/pod-a  
 預期:  
@@ -38,7 +36,7 @@ $ mkdir /mnt/testnfs
 
 ![image](https://github.com/user-attachments/assets/635fdae2-46ae-47f1-aa2b-bffe764b167b)
 
-防火牆已經關閉  
+5. 防火牆已經關閉  
 NFSv4 只需要開 TCP port 2049，可以檢查與開通：
 #$ firewall-cmd --add-port=2049/tcp --permanent  
 $ firewall-cmd --reload  
